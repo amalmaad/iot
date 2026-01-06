@@ -1,0 +1,14 @@
+# Data
+*.npy
+*.npz
+data/
+datasets/
+
+# Models
+*.h5
+*.keras
+*.tflite
+
+# Python
+__pycache__/
+*.pyc
