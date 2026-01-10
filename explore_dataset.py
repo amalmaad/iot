@@ -9,8 +9,8 @@ import random
 # 1️⃣ CHARGEMENT
 # =========================
 
-X_PATH = "X_cnn.npy"
-Y_PATH = "y_cnn.npy"
+X_PATH = "X_cnn_clean.npy"
+Y_PATH = "y_cnn_clean.npy"
 
 if not (os.path.exists(X_PATH) and os.path.exists(Y_PATH)):
     raise FileNotFoundError("❌ X_cnn_clean.npy ou y_cnn_clean.npy introuvable.")
@@ -124,11 +124,21 @@ print("\n📈 Génération de quelques graphiques...")
 
 # Histogramme des std
 plt.figure()
-plt.hist(stds, bins=50)
+
+std_min, std_max = float(stds.min()), float(stds.max())
+if np.isclose(std_min, std_max, atol=1e-9):
+    print(f"⚠️ stds quasi constants (min=max≈{std_min}). Histogramme ignoré.")
+    plt.text(0.5, 0.5, f"stds quasi constants ≈ {std_min}\n(normalisation par fenêtre)",
+             ha="center", va="center")
+    plt.axis("off")
+else:
+    bins = min(50, max(5, int(np.sqrt(len(stds)))))  # bins adaptatifs
+    plt.hist(stds, bins=bins)
+    plt.xlabel("Std")
+    plt.ylabel("Nombre de fenêtres")
+    plt.grid(True)
+
 plt.title("Distribution de l'écart-type par fenêtre")
-plt.xlabel("Std")
-plt.ylabel("Nombre de fenêtres")
-plt.grid(True)
 plt.show()
 
 # Histogramme des amplitudes (min / max)
